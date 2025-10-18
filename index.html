@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清华大学文学类 - 推免信息详情 - 研途导航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        body {
+            background: #F8F9FC;
+            min-height: 100vh;
+        }
+        
+        .card-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link {
+            color: #6B7280;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #5B6FED;
+        }
+        
+        .nav-link.active {
+            color: #5B6FED;
+            font-weight: 600;
+        }
+        
+        .top-nav {
+            background: white;
+            border-bottom: 1px solid #F0F0F0;
+        }
+        
+        .theme-primary {
+            color: #5B6FED;
+        }
+        
+        .theme-bg-primary {
+            background: #5B6FED;
+        }
+        
+        .btn-primary {
+            background: #5B6FED;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #4A5FDC;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(91, 111, 237, 0.3);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        /* 文章内容样式 */
+        .article-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #374151;
+        }
+        
+        .article-content h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-top: 32px;
+            margin-bottom: 16px;
+        }
+        
+        .article-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #374151;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .article-content p {
+            margin-bottom: 16px;
+        }
+        
+        .article-content ul, .article-content ol {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+        
+        .article-content li {
+            margin-bottom: 8px;
+            padding-left: 8px;
+        }
+        
+        .article-content a {
+            color: #5B6FED;
+            text-decoration: underline;
+        }
+        
+        .article-content a:hover {
+            color: #4A5FDC;
+        }
+        
+        .related-card {
+            transition: all 0.3s ease;
+        }
+        
+        .related-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(91, 111, 237, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="top-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-8 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-10">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl theme-bg-primary flex items-center justify-center shadow-sm">
+                            <i class="fas fa-route text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-gray-900">研途导航</div>
+                            <div class="text-xs text-gray-400">Graduate Journey</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 导航菜单 -->
+                    <div class="flex items-center gap-8 text-sm">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-home mr-1"></i>
+                            首页
+                        </a>
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-newspaper mr-1"></i>
+                            院校信息
+                        </a>
+                        <a href="#" class="nav-link active">
+                            <i class="fas fa-graduation-cap mr-1"></i>
+                            推免信息
+                        </a>
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-user-circle mr-1"></i>
+                            个人中心
+                        </a>
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-question-circle mr-1"></i>
+                            帮助支持
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 右侧功能区 -->
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <input type="text" 
+                               placeholder="搜索推免信息或院校..." 
+                               class="w-64 px-4 py-2 pl-10 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-blue-300 focus:bg-white transition-all">
+                        <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    </div>
+                    
+                    <button class="relative w-10 h-10 rounded-xl hover:bg-gray-50 flex items-center justify-center transition-all">
+                        <i class="far fa-bell text-gray-600 text-lg"></i>
+                        <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                    </button>
+                    
+                    <button class="px-6 py-2.5 btn-primary text-white rounded-xl font-semibold">
+                        <i class="fas fa-search mr-2"></i>
+                        搜索
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 面包屑导航 -->
+    <div class="max-w-6xl mx-auto px-8 py-6">
+        <div class="flex items-center gap-2 text-sm text-gray-500">
+            <a href="#" class="hover:text-blue-600 transition-colors">首页</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-blue-600 transition-colors">推免信息</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <a href="#" class="hover:text-blue-600 transition-colors">清华大学</a>
+            <i class="fas fa-chevron-right text-xs"></i>
+            <span class="theme-primary font-medium">文学类</span>
+        </div>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="max-w-6xl mx-auto px-8 pb-16">
+        <div class="grid grid-cols-12 gap-8">
+            <!-- 左侧主要内容 -->
+            <div class="col-span-8">
+                <!-- 文章头部 -->
+                <div class="bg-white rounded-3xl p-10 card-shadow mb-8 animate-fade-in">
+                    <!-- 标签 -->
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-xl text-sm font-semibold">
+                            清华大学
+                        </span>
+                        <span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-xl text-sm font-semibold">
+                            文学类
+                        </span>
+                        <span class="px-3 py-1 bg-red-50 text-red-600 rounded-lg text-xs font-semibold">
+                            <i class="fas fa-fire mr-1"></i>热门
+                        </span>
+                    </div>
+
+                    <!-- 标题 -->
+                    <h1 class="text-4xl font-bold text-gray-900 mb-6 leading-tight">
+                        清华大学文学类2025年接收推荐免试研究生招生简章
+                    </h1>
+
+                    <!-- 元信息 -->
+                    <div class="flex items-center gap-8 pb-6 mb-8 border-b border-gray-200">
+                        <div class="flex items-center gap-2 text-gray-600">
+                            <i class="far fa-calendar theme-primary"></i>
+                            <span class="text-sm">发布时间：2025-03-15 10:30</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-600">
+                            <i class="far fa-clock theme-primary"></i>
+                            <span class="text-sm">申请截止：2025-09-15</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-600">
+                            <i class="far fa-eye theme-primary"></i>
+                            <span class="text-sm">浏览：3,247</span>
+                        </div>
+                        <button class="ml-auto flex items-center gap-2 px-4 py-2 bg-purple-50 text-purple-600 rounded-xl hover:bg-purple-100 transition-all">
+                            <i class="far fa-star"></i>
+                            <span class="text-sm font-semibold">收藏</span>
+                        </button>
+                    </div>
+
+                    <!-- 文章正文 -->
+                    <div class="article-content">
+                        <h2>一、招生专业及方向</h2>
+                        <p>
+                            清华大学文学类学科包含中国语言文学、外国语言文学等多个一级学科，均为国家重点学科。2025年我院计划接收推免研究生约120名，具体专业方向如下：
+                        </p>
+                        <ul>
+                            <li>中国古代文学</li>
+                            <li>中国现当代文学</li>
+                            <li>比较文学与世界文学</li>
+                            <li>语言学及应用语言学</li>
+                            <li>汉语言文字学</li>
+                            <li>文艺学</li>
+                        </ul>
+
+                        <h2>二、申请条件</h2>
+                        <p>申请者须同时满足以下条件：</p>
+                        <ol>
+                            <li>拥护中国共产党的领导，品德良好，遵纪守法，身心健康。</li>
+                            <li>获得所在学校推荐免试资格的优秀应届本科毕业生。</li>
+                            <li>本科期间学习成绩优秀，本科前三年（或前五学期）总评成绩排名在本专业前10%以内。</li>
+                            <li>外语水平优秀：CET-6≥500分或TOEFL≥95分或IELTS≥7.0分。</li>
+                            <li>对学术研究有浓厚兴趣，有较强的创新意识、创新能力和专业能力倾向。</li>
+                        </ol>
+
+                        <h2>三、申请材料</h2>
+                        <p>申请者需准备以下材料（均需提供电子版）：</p>
+                        <ul>
+                            <li>《清华大学2025年接收推荐免试研究生申请表》（网上报名后生成）</li>
+                            <li>本科成绩单（需加盖教务部门公章）</li>
+                            <li>专家推荐信2封（需推荐人签字）</li>
+                            <li>英语水平证明材料</li>
+                            <li>身份证复印件</li>
+                            <li>获奖证书、发表论文等证明材料（如有）</li>
+                            <li>个人陈述（不超过3000字）</li>
+                        </ul>
+
+                        <h2>四、选拔程序</h2>
+                        <h3>1. 网上报名</h3>
+                        <p>
+                            申请者须于2025年9月15日前登录清华大学研究生招生网（<a href="#">https://yzb.tsinghua.edu.cn</a>）进行网上报名，并按要求上传申请材料。
+                        </p>
+
+                        <h3>2. 材料审核</h3>
+                        <p>
+                            学院将组织专家对申请材料进行审核，择优确定复试名单。审核结果将于9月20日前在学院网站公布。
+                        </p>
+
+                        <h3>3. 复试考核</h3>
+                        <p>
+                            复试包括笔试和面试两个环节，时间预计为9月下旬。笔试主要考查专业基础知识，面试主要考查综合素质、创新能力和研究潜力。
+                        </p>
+
+                        <h3>4. 录取</h3>
+                        <p>
+                            根据复试成绩和申请材料综合评定，择优录取。拟录取名单将在学院网站公示，公示无异议后报研究生院审批。
+                        </p>
+
+                        <h2>五、联系方式</h2>
+                        <p>
+                            <strong>地址：</strong>北京市海淀区清华大学文学院<br>
+                            <strong>邮编：</strong>100084<br>
+                            <strong>电话：</strong>010-62782134<br>
+                            <strong>邮箱：</strong>wenxueyuan@mail.tsinghua.edu.cn<br>
+                            <strong>网址：</strong><a href="#">http://www.tsinghua.edu.cn/wxy</a>
+                        </p>
+
+                        <h2>六、其他说明</h2>
+                        <p>
+                            1. 本简章由清华大学文学院负责解释。<br>
+                            2. 如有变动，以清华大学研究生院最新通知为准。<br>
+                            3. 申请材料恕不退还，请申请者自行留存备份。
+                        </p>
+
+                        <div class="mt-10 p-6 bg-blue-50 border-l-4 border-blue-500 rounded-2xl">
+                            <div class="flex items-start gap-3">
+                                <i class="fas fa-info-circle text-blue-600 text-xl mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold text-blue-900 mb-2">重要提示</h4>
+                                    <p class="text-sm text-blue-800 leading-relaxed">
+                                        请申请者密切关注清华大学研究生招生网和文学院网站发布的最新通知，及时了解招生政策变化。如有疑问，请及时与我院研究生教务办公室联系。祝各位申请者顺利！
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 底部操作栏 -->
+                    <div class="mt-10 pt-8 border-t border-gray-200 flex items-center justify-between">
+                        <div class="flex items-center gap-4">
+                            <button class="flex items-center gap-2 px-5 py-3 bg-purple-50 text-purple-600 rounded-xl hover:bg-purple-100 transition-all font-semibold">
+                                <i class="far fa-heart"></i>
+                                <span>收藏</span>
+                            </button>
+                            <button class="flex items-center gap-2 px-5 py-3 bg-blue-50 text-blue-600 rounded-xl hover:bg-blue-100 transition-all font-semibold">
+                                <i class="fas fa-share-alt"></i>
+                                <span>分享</span>
+                            </button>
+                        </div>
+                        <button class="px-8 py-3 btn-primary text-white rounded-xl font-semibold shadow-lg">
+                            <i class="fas fa-download mr-2"></i>
+                            下载招生简章
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 相关推荐 -->
+                <div class="bg-white rounded-3xl p-8 card-shadow animate-fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                        <i class="fas fa-lightbulb theme-primary"></i>
+                        相关推荐
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="related-card border-2 border-gray-100 rounded-2xl p-5 cursor-pointer">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg text-xs font-semibold">清华大学</span>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-lg text-xs font-semibold">历史学</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-900 mb-2">清华大学历史系2025年推免生招生通知</h4>
+                                    <p class="text-sm text-gray-600">发布时间：2025-03-12</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400 mt-2"></i>
+                            </div>
+                        </div>
+
+                        <div class="related-card border-2 border-gray-100 rounded-2xl p-5 cursor-pointer">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-lg text-xs font-semibold">北京大学</span>
+                                        <span class="px-3 py-1 bg-pink-100 text-pink-700 rounded-lg text-xs font-semibold">中文系</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-900 mb-2">北京大学中国语言文学系推免招生简章</h4>
+                                    <p class="text-sm text-gray-600">发布时间：2025-03-10</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400 mt-2"></i>
+                            </div>
+                        </div>
+
+                        <div class="related-card border-2 border-gray-100 rounded-2xl p-5 cursor-pointer">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="px-3 py-1 bg-green-100 text-green-700 rounded-lg text-xs font-semibold">复旦大学</span>
+                                        <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-lg text-xs font-semibold">中文系</span>
+                                    </div>
+                                    <h4 class="font-bold text-gray-900 mb-2">复旦大学中文系接收推免研究生办法</h4>
+                                    <p class="text-sm text-gray-600">发布时间：2025-03-08</p>
+                                </div>
+                                <i class="fas fa-chevron-right text-gray-400 mt-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧边栏 -->
+            <div class="col-span-4">
+                <!-- 快捷导航 -->
+                <div class="bg-white rounded-3xl p-6 card-shadow sticky top-24 mb-6">
+                    <h3 class="font-bold text-gray-900 mb-4 flex items-center gap-2">
+                        <i class="fas fa-list theme-primary"></i>
+                        文章导航
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <a href="#" class="block py-2 px-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all">
+                            一、招生专业及方向
+                        </a>
+                        <a href="#" class="block py-2 px-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all">
+                            二、申请条件
+                        </a>
+                        <a href="#" class="block py-2 px-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all">
+                            三、申请材料
+                        </a>
+                        <a href="#" class="block py-2 px-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all">
+                            四、选拔程序
+                        </a>
+                        <a href="#" class="block py-2 px-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all">
+                            五、联系方式
+                        </a>
+                        <a href="#" class="block py-2 px-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded-lg transition-all">
+                            六、其他说明
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 重要信息 -->
+                <div class="bg-gradient-to-br from-orange-50 to-red-50 rounded-3xl p-6 border-2 border-orange-200 mb-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i>
+                        <h3 class="font-bold text-gray-900">重要时间节点</h3>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-circle text-orange-400 text-xs mt-1.5"></i>
+                            <div>
+                                <div class="font-semibold text-gray-900">网上报名截止</div>
+                                <div class="text-gray-600">2025年9月15日</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-circle text-orange-400 text-xs mt-1.5"></i>
+                            <div>
+                                <div class="font-semibold text-gray-900">材料审核结果</div>
+                                <div class="text-gray-600">2025年9月20日前</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-circle text-orange-400 text-xs mt-1.5"></i>
+                            <div>
+                                <div class="font-semibold text-gray-900">复试时间</div>
+                                <div class="text-gray-600">2025年9月下旬</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 联系咨询 -->
+                <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl p-6 border-2 border-blue-200">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i class="fas fa-headset theme-primary text-xl"></i>
+                        <h3 class="font-bold text-gray-900">需要帮助？</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 mb-4">
+                        对招生简章有疑问？联系我们获取更多信息
+                    </p>
+                    <div class="space-y-3">
+                        <button class="w-full py-3 btn-primary text-white rounded-xl font-semibold">
+                            <i class="fas fa-comments mr-2"></i>
+                            在线咨询
+                        </button>
+                        <button class="w-full py-3 border-2 border-gray-200 text-gray-700 rounded-xl font-semibold hover:border-blue-400 hover:bg-blue-50 hover:text-blue-600 transition-all">
+                            <i class="fas fa-phone mr-2"></i>
+                            电话咨询
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-8 text-center">
+            <div class="mb-4">
+                <div class="text-2xl font-bold mb-2 theme-primary" style="color: #8B5CF6;">研途导航</div>
+                <p class="text-gray-400">专业的升学信息平台，助力你的研究生之路</p>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-sm text-gray-400">
+                <p>© 2025 研途导航. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // 收藏按钮
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.textContent.includes('收藏')) {
+                btn.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        this.classList.add('bg-purple-600', 'text-white');
+                        this.classList.remove('bg-purple-50', 'text-purple-600');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        this.classList.remove('bg-purple-600', 'text-white');
+                        this.classList.add('bg-purple-50', 'text-purple-600');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
